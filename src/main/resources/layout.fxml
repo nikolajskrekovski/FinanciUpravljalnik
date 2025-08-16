@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controller.MainController">
+
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <HBox spacing="8">
+                <Label text="Date:"/>
+                <TextField fx:id="dateField" promptText="YYYY-MM-DD" prefWidth="110"/>
+                <Button    fx:id="fillDateButton" text="Today"/>
+                <Separator orientation="VERTICAL"/>
+                <Label    text="Desc:"/>
+                <TextField fx:id="descField"    promptText="Description" prefWidth="200"/>
+                <Label    text="Amount:"/>
+                <TextField fx:id="amountField"  promptText="0.00" prefWidth="90"/>
+                <Label    text="Type:"/>
+                <ComboBox fx:id="typeBox" prefWidth="110"/>
+                <Button   fx:id="addButton"     text="Add" defaultButton="true"/>
+            </HBox>
+
+            <HBox spacing="8">
+                <Label text="From:"/>
+                <TextField fx:id="fromDateField" promptText="YYYY-MM-DD" prefWidth="110"/>
+                <Label text="To:"/>
+                <TextField fx:id="toDateField"   promptText="YYYY-MM-DD" prefWidth="110"/>
+                <Separator orientation="VERTICAL"/>
+                <Label text="Text:"/>
+                <TextField fx:id="descFilterField" promptText="in description" prefWidth="180"/>
+                <Separator orientation="VERTICAL"/>
+                <Label text="Type:"/>
+                <CheckBox fx:id="incomeCheck"  text="INCOME"/>
+                <CheckBox fx:id="expenseCheck" text="EXPENSE"/>
+                <Separator orientation="VERTICAL"/>
+                <Label text="Amount:"/>
+                <TextField fx:id="minAmountField" promptText="min" prefWidth="70"/>
+                <Label text="–"/>
+                <TextField fx:id="maxAmountField" promptText="max" prefWidth="70"/>
+                <Button fx:id="applyFilterButton" text="Filter"/>
+                <Button fx:id="resetFilterButton" text="Reset"/>
+                <Separator orientation="VERTICAL"/>
+                <Button fx:id="exportButton" text="Export"/>
+                <Button fx:id="clearButton"  text="Clear/Drop Year"/>
+            </HBox>
+
+            <HBox spacing="20">
+                <Label text="Balance (shown):"/>
+                <Label fx:id="balanceLabel" text="0.00"/>
+                <Label text="All-time:"/>
+                <Label fx:id="totalBalanceLabel" text="0.00"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tableView">
+            <columns>
+                <TableColumn fx:id="dateColumn"   text="Date"   prefWidth="110"/>
+                <TableColumn fx:id="descColumn"   text="Description" prefWidth="360"/>
+                <TableColumn fx:id="amountColumn" text="Amount" prefWidth="120"/>
+                <TableColumn fx:id="typeColumn"   text="Type"   prefWidth="100"/>
+                <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <TabPane fx:id="yearTabs" side="BOTTOM" tabClosingPolicy="UNAVAILABLE"/>
+    </bottom>
+</BorderPane>
